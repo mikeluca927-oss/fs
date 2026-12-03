@@ -24,7 +24,6 @@ const LOGOS: Record<string, string> = {"Goldman Sachs": "logos/goldman-sachs.svg
 const TIER1 = ['Goldman Sachs', 'Morgan Stanley', 'JPMorgan', 'Evercore', 'Lazard', 'Moelis & Company', 'Blackstone', 'KKR', 'Bain Capital', 'McKinsey', 'Bain', 'Boston Consulting Group', 'Point72', 'Federal Reserve', 'Federal Reserve Bank of New York']
 const TIER2 = ['Bank of America', 'Jefferies', 'Deutsche Bank', 'Wells Fargo', 'Houlihan Lokey', 'William Blair', 'Piper Sandler', 'Credit Suisse', 'HSBC', 'Societe Generale', 'Mizuho', 'Nomura', 'Barings', 'PGIM', 'Raymond James', 'Lincoln International', 'Truist', 'Citizens', 'Santander', 'SMBC', 'Kelso & Company', 'AEA Investors', 'Hg', 'Global Infrastructure Partners', 'Invesco', 'Bloomberg', 'Cboe Global Markets', 'MarketAxess', 'Deloitte', 'EY', 'KPMG', 'PwC', 'Accenture', 'FTI Consulting', 'Capital One', 'Fifth Third Bank', 'Regions Bank', 'Huntington National Bank', 'First Citizens Bank', 'IBM', 'Google', 'Cisco', 'Salesforce', 'LinkedIn', 'Boeing', 'Unilever']
 const tier = (f: string) => TIER1.includes(f) ? 0 : TIER2.includes(f) ? 1 : 2
-const FIRMS = ['Goldman Sachs', 'Morgan Stanley', 'JPMorgan', 'Evercore', 'Lazard', 'Bank of America', 'Deutsche Bank', 'Wells Fargo', 'Jefferies', 'Piper Sandler', 'William Blair', 'Lincoln International', 'Truist', 'McKinsey', 'Bain', 'Deloitte', 'EY', 'KPMG', 'FTI Consulting', 'Bloomberg', 'IBM', 'Barings', 'Federal Reserve']
 
 /* ---------- Pieces ---------- */
 function Photo({ p, className = '' }: { p: Person; className?: string }) {
