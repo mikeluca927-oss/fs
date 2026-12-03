@@ -523,7 +523,7 @@ function Profile({ p, onClose }: { p: Person | null; onClose: () => void }) {
               </ul>
             )}
             <div className="mt-6 flex gap-2">
-              <a href={p.url} target="_blank" rel="noopener" className="group inline-flex items-center gap-2 px-5 py-3 bg-ink text-white text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors duration-200">View LinkedIn <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" /></a>
+              <a href={p.url} target="_blank" rel="noopener" className="group inline-flex items-center gap-2 px-5 py-3 bg-ink text-white text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors duration-200">{p.url.includes('linkedin.com') ? 'View LinkedIn' : 'View source'} <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" /></a>
               <button onClick={onClose} className="px-5 py-3 bg-mist text-sm font-medium rounded-lg hover:bg-[#eaeaea] transition-colors">Close</button>
             </div>
           </div>
