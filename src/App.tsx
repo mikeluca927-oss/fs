@@ -266,9 +266,10 @@ function Alumni({ list }: { list: Person[] }) {
 function Program() {
   return (
     <section id="program" className="px-6 sm:px-10 md:px-14 py-16 md:py-24 max-w-[1400px] mx-auto">
-      <SectionHead>
-        <div className="max-w-md"><div className="font-display text-2xl tracking-tight">Class of 2029</div><p className="mt-2 text-ink/70 leading-relaxed">Tentative timeline for the cohort beginning in Spring 2027, as published by the Moore School. Later classes follow the same sequence a year later.</p></div>
-      </SectionHead>
+      <div className="mb-10 md:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <h2 className="font-display text-4xl sm:text-5xl tracking-tight leading-[1.05]">Class of 2029</h2>
+        <p className="max-w-md text-ink/70 leading-relaxed">Tentative timeline for the cohort beginning in Spring 2027, as published by the Moore School. Later classes follow the same sequence a year later.</p>
+      </div>
       <div className="border-t border-gray-200">
         {TIMELINE.map(t => (
           <div key={t.when} className="grid md:grid-cols-[240px_1fr] gap-2 md:gap-10 py-6 border-b border-gray-200">
