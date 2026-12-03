@@ -39,7 +39,7 @@ for group in ('cur', 'alum'):
                      'photo_small': r['p']}
 
 # Year overrides: graduation date on USC education entry (checked by hand)
-YEAR = {
+YEAR = {'jacob-kaliberda': 2027, 'wesleyayersjr': 2027, 
     'andrew-english-': 2028, 'niccolo-nisato': 2028, 'jotieyadav': 2027,
     'michaelsilvioluca': 2028,
     'charlesfaletti': 2027,
