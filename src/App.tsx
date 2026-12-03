@@ -38,11 +38,26 @@ const PAGES = [['Home', '#'], ['Scholars', '#scholars'], ['Alumni', '#alumni'], 
 function Nav({ solid, route, dim }: { solid: boolean; route: string; dim: boolean }) {
   const [open, setOpen] = useState(false)
   useEffect(() => setOpen(false), [route])
-  const dark = !solid
+  useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; return () => { document.body.style.overflow = '' } }, [open])
+  const dark = !solid || open
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 px-6 sm:px-10 md:px-14 py-3 sm:py-3.5 flex items-center justify-between transition-colors duration-300 ${solid ? 'bg-white/90 backdrop-blur-md border-b border-gray-200' : dim ? 'bg-[#0b0909]/80 backdrop-blur-md border-b border-white/[0.06]' : ''}`}>
+    <>
+    <div aria-hidden={!open} className={`md:hidden fixed inset-0 z-40 bg-[#0b0909] text-white transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_0%,rgba(115,0,10,.45),transparent_60%)]" />
+      <div className="relative h-full flex flex-col px-6 pt-28 pb-10">
+        <div className="flex flex-col">
+          {[['Home', '#'] as const, ...PAGES.filter(([, h]) => h !== '#')].map(([l, h], i) => {
+            const active = route === '/' + h.slice(1) || (h === '#' && route === '/')
+            return <a key={h} href={h} onClick={() => setOpen(false)} style={{ transitionDelay: open ? `${80 + i * 45}ms` : '0ms' }}
+              className={`py-3 border-b border-white/10 font-serif text-[40px] leading-tight tracking-tight transition-all duration-500 ${open ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'} ${active ? 'text-white' : 'text-white/55'}`}>{l}</a>
+          })}
+        </div>
+        <a href="#apply" onClick={() => setOpen(false)} className="mt-auto flex items-center justify-center gap-2 py-4 bg-white text-ink font-medium rounded-lg">How to apply <ArrowRight className="w-4 h-4" /></a>
+      </div>
+    </div>
+    <nav className={`fixed top-0 left-0 right-0 z-50 px-5 sm:px-10 md:px-14 py-3 sm:py-3.5 flex items-center justify-between transition-colors duration-300 ${open ? '' : solid ? 'bg-white/90 backdrop-blur-md border-b border-gray-200' : dim ? 'bg-[#0b0909]/80 backdrop-blur-md border-b border-white/[0.06]' : ''}`}>
       <a href="#" aria-label="Carolina Finance Scholars home" className="flex items-center">
-        <img src={dark ? 'logo-white.png' : 'logo-black.png'} alt="Carolina Finance Scholars" className="h-12 w-auto" />
+        <img src={dark ? 'logo-white.png' : 'logo-black.png'} alt="Carolina Finance Scholars" className="h-11 sm:h-12 w-auto" />
       </a>
       <div className="hidden md:flex items-center gap-8">
         {PAGES.map(([l, h]) => {
@@ -53,16 +68,12 @@ function Nav({ solid, route, dim }: { solid: boolean; route: string; dim: boolea
       </div>
       <div className="flex items-center gap-2">
         <a href="#apply" className={`hidden sm:inline-block px-5 py-2.5 text-sm font-medium rounded-lg transition-colors duration-200 ${dark ? 'bg-white text-ink hover:bg-white/90' : 'bg-ink text-white hover:bg-ink/90'}`}>How to apply</a>
-        <button aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)} className={`md:hidden relative w-10 h-10 grid place-items-center rounded-lg ${dark ? 'text-white' : 'text-ink'}`}>
+        <button aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)} className={`md:hidden relative -mr-2 w-11 h-11 grid place-items-center rounded-lg ${dark ? 'text-white' : 'text-ink'}`}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d={open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'} /></svg>
         </button>
       </div>
-      {open && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-white border-b border-gray-200 px-6 py-4 flex flex-col">
-          {[...PAGES, ['Apply', '#apply'] as const].map(([l, h]) => <a key={h} href={h} className="py-3 text-ink text-base border-b border-gray-100 last:border-0">{l}</a>)}
-        </div>
-      )}
     </nav>
+    </>
   )
 }
 
@@ -112,7 +123,7 @@ function Hero({ data }: { data: Data }) {
     <section className="relative bg-[#0b0909] text-white overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_0%,rgba(115,0,10,.45),transparent_60%)]" />
       <img src="gc-white.png" alt="" aria-hidden="true" className="absolute -left-24 bottom-24 w-[620px] opacity-[0.04] pointer-events-none" />
-      <div className="relative px-6 sm:px-10 md:px-14 pt-32 md:pt-40 pb-16 md:pb-24 max-w-[1400px] mx-auto grid lg:grid-cols-[1.2fr_1fr] gap-14 lg:gap-20 items-center">
+      <div className="relative px-6 sm:px-10 md:px-14 pt-28 md:pt-40 pb-12 md:pb-24 max-w-[1400px] mx-auto grid lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-20 items-center">
         <div>
           <div className="flex items-center gap-3 text-sm text-white/60"><span className="w-8 h-px bg-garnet" />Darla Moore School of Business</div>
           <h1 className="mt-7 font-serif text-[56px] sm:text-7xl xl:text-[96px] tracking-tighter leading-[0.98]">Carolina Finance Scholars</h1>
@@ -124,7 +135,7 @@ function Hero({ data }: { data: Data }) {
         </div>
 
         <div className="w-full max-w-[440px] lg:ml-auto space-y-3">
-          <div className="bg-white text-ink p-7 shadow-2xl">
+          <div className="bg-white text-ink p-6 sm:p-7 shadow-2xl">
             <div className="text-[13px] font-medium text-garnet">Career placement</div>
             <div className="mt-4 grid grid-cols-2 gap-6">
               <div><div className="font-serif text-6xl tracking-tight leading-none">60%</div><div className="mt-2 text-sm text-ink/60">Banking</div></div>
@@ -137,7 +148,7 @@ function Hero({ data }: { data: Data }) {
           </div>
 
           {r && (
-            <button onClick={() => { location.hash = '#placements' }} className="w-full text-left bg-white text-ink p-7 shadow-2xl group">
+            <button onClick={() => { location.hash = '#placements' }} className="w-full text-left bg-white text-ink p-6 sm:p-7 shadow-2xl group">
               <div className="relative h-[178px]">
                 {spotlight.map((x, j) => (
                   <div key={x.p.url} aria-hidden={j !== k} className={`absolute inset-0 transition-all duration-700 ease-out ${j === k ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1.5 pointer-events-none'}`}>
@@ -301,7 +312,7 @@ function FirmPanel({ name, rows, onClose, onOpen }: { name: string | null; rows:
   useEffect(() => { if (name) ref.current?.showModal(); else ref.current?.close() }, [name])
   const groups = ([['working', 'Working there'], ['worked', 'Worked there']] as const).map(([g, label]) => [label, rows.filter(r => r.group === g).sort((a, b) => RANK[a.e.status] - RANK[b.e.status] || byName(a.p, b.p))] as const).filter(([, r]) => r.length)
   return (
-    <dialog ref={ref} onClose={onClose} onClick={e => { if (e.target === ref.current) onClose() }} className="p-0 w-[min(680px,94vw)] max-h-[86vh] bg-white text-ink rounded-2xl shadow-2xl">
+    <dialog ref={ref} onClose={onClose} onClick={e => { if (e.target === ref.current) onClose() }} className="p-0 w-[min(680px,94vw)] max-h-[86vh] bg-white text-ink rounded-2xl shadow-2xl overscroll-contain">
       {name && (
         <div className="p-7 md:p-9">
           <div className="flex items-start justify-between gap-6">
@@ -320,13 +331,17 @@ function FirmPanel({ name, rows, onClose, onOpen }: { name: string | null; rows:
               <div className="flex items-baseline justify-between mb-2"><div className="text-[12px] font-semibold uppercase tracking-[0.08em] text-garnet">{label}</div><div className="text-[12px] text-ink/40">{list.length}</div></div>
               <div className="divide-y divide-gray-100 border-t border-gray-100">
                 {list.map((r, i) => (
-                  <button key={i} onClick={() => onOpen(r.p)} className="w-full grid grid-cols-[48px_1fr_auto] items-center gap-4 py-4 text-left text-ink hover:bg-mist/70 px-3 -mx-3 rounded-lg transition-colors">
-                    <div className="w-12 h-12 rounded-full overflow-hidden bg-mist"><Photo p={r.p} className="text-sm" /></div>
+                  <button key={i} onClick={() => onOpen(r.p)} className="w-full grid grid-cols-[44px_1fr] sm:grid-cols-[48px_1fr_auto] items-center gap-3.5 sm:gap-4 py-4 text-left text-ink hover:bg-mist/70 px-3 -mx-3 rounded-lg transition-colors">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden bg-mist"><Photo p={r.p} className="text-sm" /></div>
                     <div className="min-w-0">
                       <div className="text-[15px] font-semibold text-ink leading-tight truncate">{r.p.name}</div>
-                      <div className="mt-1 text-[13px] text-ink/60 leading-snug truncate">{cleanTitle(r.e.title) || 'Summer Analyst'}</div>
+                      <div className="mt-1 text-[13px] text-ink/60 leading-snug sm:truncate">{cleanTitle(r.e.title) || 'Summer Analyst'}</div>
+                      <div className="sm:hidden mt-2 flex items-center gap-2">
+                        <span className={`text-[11px] font-medium rounded-full px-2.5 py-0.5 ${r.e.status === 'now' ? 'bg-garnet text-white' : r.e.status === 'incoming' ? 'bg-garnet/10 text-garnet' : 'bg-mist text-ink/60'}`}>{whenLabel(r.e)}</span>
+                        <span className="text-[11px] text-ink/45">{r.alum ? 'Alum' : 'Scholar'}{r.p.year ? ` '${String(r.p.year).slice(2)}` : ''}</span>
+                      </div>
                     </div>
-                    <div className="flex flex-col items-end gap-1.5">
+                    <div className="hidden sm:flex flex-col items-end gap-1.5">
                       <span className={`text-[11px] font-medium rounded-full px-2.5 py-1 whitespace-nowrap ${r.e.status === 'now' ? 'bg-garnet text-white' : r.e.status === 'incoming' ? 'bg-garnet/10 text-garnet' : 'bg-mist text-ink/60'}`}>{whenLabel(r.e)}</span>
                       <span className="text-[11px] text-ink/45 whitespace-nowrap">{r.alum ? 'Alum' : 'Scholar'}{r.p.year ? `, Class of ${r.p.year}` : ''}</span>
                     </div>
@@ -343,9 +358,9 @@ function FirmPanel({ name, rows, onClose, onOpen }: { name: string | null; rows:
 
 function Logo({ f, small = false }: { f: string; small?: boolean }) {
   const src = LOGOS[f]
-  if (!src) return <span className={`font-serif ${small ? 'text-base' : 'text-xl'} leading-tight text-center`}>{f}</span>
+  if (!src) return <span className={`font-serif ${small ? 'text-base' : 'text-sm sm:text-xl'} leading-tight text-center`}>{f}</span>
   const square = src.includes('/li-')
-  return <img src={src} alt={f} loading="lazy" className={`${square ? (small ? 'h-10 w-10' : 'h-16 w-16') + ' rounded-md mix-blend-multiply' : (small ? 'max-h-8 max-w-[110px]' : 'max-h-12 max-w-[160px]')} w-auto object-contain grayscale opacity-85 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300`} />
+  return <img src={src} alt={f} loading="lazy" className={`${square ? (small ? 'h-10 w-10' : 'h-11 w-11 sm:h-16 sm:w-16') + ' rounded-md mix-blend-multiply' : (small ? 'max-h-8 max-w-[110px]' : 'max-h-7 sm:max-h-12 max-w-full sm:max-w-[160px]')} w-auto object-contain grayscale opacity-85 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300`} />
 }
 
 function Placements({ data, onOpen }: { data: Data; onOpen: (p: Person) => void }) {
@@ -390,10 +405,10 @@ function Placements({ data, onOpen }: { data: Data; onOpen: (p: Person) => void 
         {q.trim() && (() => { const hits = all.filter(f => norm(f).includes(norm(q))); return (
           <p className="mt-3 text-sm text-ink/60">{hits.length ? `${hits.length} firm${hits.length > 1 ? 's' : ''} with Finance Scholars placements` : `No Finance Scholars placements found at "${q.trim()}" yet.`}</p>
         ) })()}
-        <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div className="mt-6 grid grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-3">
           {all.filter(f => !q.trim() || norm(f).includes(norm(q))).map(f => (
-            <button key={f} aria-label={f} title={f} onClick={() => setFirmOpen(f)} className="group relative bg-white border border-gray-200 hover:border-gray-400 hover:shadow-sm transition-all duration-200 h-28 flex items-center justify-center px-6">
-              {count(f) > 0 && <span className="absolute top-2.5 right-2.5 text-[11px] font-medium bg-mist text-ink/60 rounded-full px-2 py-0.5">{count(f)}</span>}
+            <button key={f} aria-label={f} title={f} onClick={() => setFirmOpen(f)} className="group relative bg-white border border-gray-200 hover:border-gray-400 hover:shadow-sm transition-all duration-200 h-20 sm:h-28 flex items-center justify-center px-3 sm:px-6 overflow-hidden">
+              {count(f) > 0 && <span className="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 text-[10px] sm:text-[11px] font-medium bg-mist text-ink/60 rounded-full px-1.5 sm:px-2 py-0.5">{count(f)}</span>}
               <Logo f={f} />
             </button>
           ))}
@@ -464,18 +479,18 @@ function Footer() {
     <footer className="bg-[#0b0909] text-white/60 text-sm">
       <div className="px-6 sm:px-10 md:px-14 py-16 max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between gap-12">
         <div>
-          <img src="logo-white.png" alt="Carolina Finance Scholars" className="w-56 h-auto" />
+          <img src="logo-white.png" alt="Carolina Finance Scholars" className="w-44 sm:w-56 h-auto" />
           <p className="mt-6 max-w-xs leading-relaxed">Built by Carolina Finance Scholars. Not an official University of South Carolina website.</p>
         </div>
-        <div className="flex gap-16">
-          <div className="space-y-2.5">
-            <div className="text-white font-medium mb-3">Site</div>
+        <div className="grid grid-cols-1 sm:flex gap-10 sm:gap-16">
+          <div className="grid grid-cols-2 sm:block gap-x-6 gap-y-2.5 sm:space-y-2.5">
+            <div className="col-span-2 text-white font-medium mb-1 sm:mb-3">Site</div>
             {[['Scholars', '#scholars'], ['Alumni', '#alumni'], ['Program', '#program'], ['Placements', '#placements'], ['Apply', '#apply']].map(([l, h]) => <a key={h} href={h} className="block hover:text-white transition-colors">{l}</a>)}
           </div>
           <div className="space-y-2.5">
             <div className="text-white font-medium mb-3">Contact</div>
             <a href="mailto:financescholars@moore.sc.edu" className="block hover:text-white transition-colors">financescholars@moore.sc.edu</a>
-            <a href="mailto:brandon.mendez@moore.sc.edu" className="block hover:text-white transition-colors">Brandon Mendez · brandon.mendez@moore.sc.edu</a>
+            <a href="mailto:brandon.mendez@moore.sc.edu" className="block hover:text-white transition-colors">Brandon Mendez<span className="hidden sm:inline"> · </span><br className="sm:hidden" />brandon.mendez@moore.sc.edu</a>
             <a href="https://sc.edu/study/colleges_schools/moore/study/finance/finance_scholars.php" target="_blank" rel="noopener" className="block hover:text-white transition-colors">Official program page</a>
             <a href="https://www.linkedin.com/groups/17769002/" target="_blank" rel="noopener" className="block hover:text-white transition-colors">LinkedIn group</a>
           </div>
@@ -492,7 +507,7 @@ function Profile({ p, onClose }: { p: Person | null; onClose: () => void }) {
     <dialog ref={ref} onClose={onClose} onClick={e => { if (e.target === ref.current) onClose() }} className="p-0 w-[min(440px,92vw)] max-h-[90vh] bg-white text-ink rounded-2xl shadow-2xl">
       {p && (
         <div>
-          <div className="max-h-[300px] overflow-hidden"><Photo p={p} /></div>
+          <div className="h-[260px] sm:h-[300px] overflow-hidden"><Photo p={p} className="!aspect-auto h-full !object-[center_22%]" /></div>
           <div className="p-7">
             <div className="text-[13px] font-medium text-garnet">{p.year ? `Class of ${p.year}` : "Alum"}</div>
             <h3 className="mt-1 font-serif text-3xl tracking-tight">{p.name}</h3>
@@ -569,13 +584,42 @@ const useRoute = () => {
   return r
 }
 
-export default function App() {
+let introSeen = false
+function Intro({ ready }: { ready: boolean }) {
+  const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+  const [phase, setPhase] = useState<'show' | 'out' | 'gone'>(() => introSeen || reduce ? 'gone' : 'show')
+  const [minDone, setMinDone] = useState(false)
+  useEffect(() => { const t = setTimeout(() => setMinDone(true), 1500); return () => clearTimeout(t) }, [])
+  useEffect(() => {
+    if (phase !== 'show' || !ready || !minDone) return
+    introSeen = true
+    setPhase('out')
+  }, [ready, minDone, phase])
+  useEffect(() => {
+    if (phase !== 'out') return
+    const t = setTimeout(() => setPhase('gone'), 900)
+    return () => clearTimeout(t)
+  }, [phase])
+  useEffect(() => { document.documentElement.style.overflow = phase === 'gone' ? '' : 'hidden' }, [phase])
+  if (phase === 'gone') return null
+  return (
+    <div aria-hidden="true" className={`fixed inset-0 z-[100] grid place-items-center bg-[#0b0909] transition-opacity duration-[900ms] ease-out ${phase === 'out' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(115,0,10,.35),transparent_60%)]" />
+      <div className={`relative flex flex-col items-center transition-transform duration-[900ms] ease-out ${phase === 'out' ? 'scale-[1.04]' : 'scale-100'}`}>
+        <img src="logo-white.png" alt="" className="intro-logo w-[min(320px,62vw)] h-auto" />
+        <div className="intro-line mt-8 h-px bg-white/35" />
+      </div>
+    </div>
+  )
+}
+
+function Site({ onReady }: { onReady: () => void }) {
   const [data, setData] = useState<Data | null>(null)
   const [scrolled, setScrolled] = useState(false)
   const [dim, setDim] = useState(false)
   const [open, setOpen] = useState<Person | null>(null)
   const route = useRoute()
-  useEffect(() => { fetch('data.json').then(r => r.json()).then(setData) }, [])
+  useEffect(() => { fetch('data.json').then(r => r.json()).then(d => { setData(d); onReady() }) }, [])
   useEffect(() => {
     const on = () => { setScrolled(window.scrollY > (route === '/' ? window.innerHeight * 0.95 : 220)); setDim(window.scrollY > 20) }
     on(); addEventListener('scroll', on, { passive: true }); return () => removeEventListener('scroll', on)
@@ -602,4 +646,9 @@ export default function App() {
       <Profile p={open} onClose={() => setOpen(null)} />
     </div>
   )
+}
+
+export default function App() {
+  const [ready, setReady] = useState(false)
+  return <><Intro ready={ready} /><Site onReady={() => setReady(true)} /></>
 }
