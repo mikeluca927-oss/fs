@@ -29,7 +29,7 @@ const tier = (f: string) => TIER1.includes(f) ? 0 : TIER2.includes(f) ? 1 : 2
 function Photo({ p, className = '' }: { p: Person; className?: string }) {
   return p.photo
     ? <img src={p.photo} alt={p.name} loading="lazy" width={640} height={640} className={'block aspect-square w-full object-cover object-top ' + className} />
-    : <div className={'aspect-square w-full grid place-items-center bg-mist text-ink/40 font-serif text-4xl ' + className}>{initials(p.name)}</div>
+    : <div className={'aspect-square w-full grid place-items-center bg-mist text-ink/40 font-display text-4xl ' + className}>{initials(p.name)}</div>
 }
 
 const PAGES = [['Home', '#'], ['Scholars', '#scholars'], ['Alumni', '#alumni'], ['Program', '#program'], ['Placements', '#placements']] as const
@@ -48,7 +48,7 @@ function Nav({ solid, route, dim }: { solid: boolean; route: string; dim: boolea
           {[['Home', '#'] as const, ...PAGES.filter(([, h]) => h !== '#')].map(([l, h], i) => {
             const active = route === '/' + h.slice(1) || (h === '#' && route === '/')
             return <a key={h} href={h} onClick={() => setOpen(false)} style={{ transitionDelay: open ? `${80 + i * 45}ms` : '0ms' }}
-              className={`py-3 border-b border-white/10 font-serif text-[40px] leading-tight tracking-tight transition-all duration-500 ${open ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'} ${active ? 'text-white' : 'text-white/55'}`}>{l}</a>
+              className={`py-3 border-b border-white/10 font-display text-[40px] leading-tight tracking-tight transition-all duration-500 ${open ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'} ${active ? 'text-white' : 'text-white/55'}`}>{l}</a>
           })}
         </div>
         <a href="#apply" onClick={() => setOpen(false)} className="mt-auto flex items-center justify-center gap-2 py-4 bg-white text-ink font-medium rounded-lg">How to apply <ArrowRight className="w-4 h-4" /></a>
@@ -82,7 +82,7 @@ function PageHeader({ title, intro }: { title: string; intro?: string }) {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_0%,rgba(115,0,10,.45),transparent_60%)]" />
       <img src="gc-white.png" alt="" aria-hidden="true" className="absolute -right-16 -bottom-24 w-[520px] opacity-[0.05] pointer-events-none" />
       <div className="relative px-6 sm:px-10 md:px-14 pt-36 pb-16 md:pt-44 md:pb-20 max-w-[1400px] mx-auto">
-        <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl tracking-tighter leading-[1.05]">{title}</h1>
+        <h1 className="font-display text-5xl sm:text-6xl md:text-7xl tracking-tighter leading-[1.05]">{title}</h1>
         {intro && <p className="mt-6 max-w-xl text-white/70 leading-relaxed md:text-lg">{intro}</p>}
       </div>
     </header>
@@ -125,8 +125,8 @@ function Hero({ data }: { data: Data }) {
       <div className="relative px-6 sm:px-10 md:px-14 pt-28 md:pt-40 pb-12 md:pb-24 max-w-[1400px] mx-auto grid lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-20 items-center">
         <div>
           <div className="flex items-center gap-3 text-sm text-white/60"><span className="w-8 h-px bg-garnet" />Darla Moore School of Business</div>
-          <h1 className="mt-7 font-serif text-[56px] sm:text-7xl xl:text-[96px] tracking-tighter leading-[0.98]">Carolina Finance Scholars</h1>
-          <p className="mt-6 font-serif text-2xl md:text-3xl text-white/65 tracking-tight">Built for high-trajectory finance careers.</p>
+          <h1 className="mt-7 font-display text-[52px] sm:text-7xl xl:text-[82px] tracking-tighter leading-[1]">Carolina Finance Scholars</h1>
+          <p className="mt-6 font-display text-2xl md:text-3xl text-white/65 tracking-tight">Built for high-trajectory finance careers.</p>
           <div className="mt-12 flex flex-wrap gap-3">
             <a href="#scholars" className="group inline-flex items-center gap-2 px-6 py-3.5 bg-white text-ink text-sm font-medium rounded-lg hover:bg-white/90 transition-colors">Meet the scholars <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" /></a>
             <a href="#placements" className="px-6 py-3.5 border border-white/20 text-white text-sm font-medium rounded-lg hover:bg-white/[0.06] transition-colors">View placements</a>
@@ -137,8 +137,8 @@ function Hero({ data }: { data: Data }) {
           <div className="bg-white text-ink p-6 sm:p-7 shadow-2xl">
             <div className="text-[13px] font-medium text-garnet">Career placement</div>
             <div className="mt-4 grid grid-cols-2 gap-6">
-              <div><div className="font-serif text-6xl tracking-tight leading-none">60%</div><div className="mt-2 text-sm text-ink/60">Banking</div></div>
-              <div><div className="font-serif text-6xl tracking-tight leading-none">20%</div><div className="mt-2 text-sm text-ink/60">Consulting</div></div>
+              <div><div className="font-display text-6xl tracking-tight leading-none">60%</div><div className="mt-2 text-sm text-ink/60">Banking</div></div>
+              <div><div className="font-display text-6xl tracking-tight leading-none">20%</div><div className="mt-2 text-sm text-ink/60">Consulting</div></div>
             </div>
             <div className="mt-6 flex h-1 bg-gray-200">
               <div className="bg-garnet" style={{ width: '60%' }} /><div className="bg-garnet/55" style={{ width: '20%' }} /><div className="bg-garnet/25" style={{ width: '10%' }} />
@@ -154,7 +154,7 @@ function Hero({ data }: { data: Data }) {
                     <div className="text-[13px] font-medium text-garnet h-5">{label(x.e)}</div>
                     <div className="mt-5 h-12 flex items-center">
                       {LOGOS[x.e.firm].includes('/li-')
-                        ? <div className="flex items-center gap-3 min-w-0"><img src={LOGOS[x.e.firm]} alt="" className="h-12 w-12 flex-none object-contain mix-blend-multiply" /><span className="font-serif text-2xl tracking-tight truncate">{x.e.firm}</span></div>
+                        ? <div className="flex items-center gap-3 min-w-0"><img src={LOGOS[x.e.firm]} alt="" className="h-12 w-12 flex-none object-contain mix-blend-multiply" /><span className="font-display text-2xl tracking-tight truncate">{x.e.firm}</span></div>
                         : <img src={LOGOS[x.e.firm]} alt={x.e.firm} className="h-9 w-auto max-w-[220px] object-contain object-left" />}
                     </div>
                     <div className="absolute bottom-0 inset-x-0 pt-5 border-t border-gray-100 flex items-center gap-3.5">
@@ -189,7 +189,7 @@ function Hero({ data }: { data: Data }) {
 function SectionHead({ title, children }: { title?: string; children?: React.ReactNode }) {
   return (
     <div className={`flex flex-col md:flex-row md:items-end gap-6 mb-10 md:mb-14 ${title ? 'md:justify-between' : 'md:justify-end'}`}>
-      {title && <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.05]">{title}</h2>}
+      {title && <h2 className="font-display text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.05]">{title}</h2>}
       {children}
     </div>
   )
@@ -243,7 +243,7 @@ function Alumni({ list }: { list: Person[] }) {
         {keys.length === 0 && <p className="text-ink/60">No alumni match “{q}”.</p>}
         {keys.map(k => (
           <div key={k} className="grid md:grid-cols-[160px_1fr] gap-4 md:gap-10 py-8 border-t border-gray-300/70">
-            <h3 className="font-serif text-3xl tracking-tight">{k}</h3>
+            <h3 className="font-display text-3xl tracking-tight">{k}</h3>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
               {groups.get(k)!.sort(byName).map(p => (
                 <a key={p.url} href={p.url} target="_blank" rel="noopener" className="group flex items-center gap-3.5">
@@ -266,12 +266,12 @@ function Program() {
   return (
     <section id="program" className="px-6 sm:px-10 md:px-14 py-16 md:py-24 max-w-[1400px] mx-auto">
       <SectionHead>
-        <div className="max-w-md"><div className="font-serif text-2xl tracking-tight">Class of 2029</div><p className="mt-2 text-ink/70 leading-relaxed">Tentative timeline for the cohort beginning in Spring 2027, as published by the Moore School. Later classes follow the same sequence a year later.</p></div>
+        <div className="max-w-md"><div className="font-display text-2xl tracking-tight">Class of 2029</div><p className="mt-2 text-ink/70 leading-relaxed">Tentative timeline for the cohort beginning in Spring 2027, as published by the Moore School. Later classes follow the same sequence a year later.</p></div>
       </SectionHead>
       <div className="border-t border-gray-200">
         {TIMELINE.map(t => (
           <div key={t.when} className="grid md:grid-cols-[240px_1fr] gap-2 md:gap-10 py-6 border-b border-gray-200">
-            <div className="font-serif text-2xl tracking-tight">{t.when}</div>
+            <div className="font-display text-2xl tracking-tight">{t.when}</div>
             <ul className="space-y-1.5 text-ink/75 leading-relaxed">{t.what.map(w => <li key={w}>{w}</li>)}</ul>
           </div>
         ))}
@@ -318,7 +318,7 @@ function FirmPanel({ name, rows, onClose, onOpen }: { name: string | null; rows:
             <div className="flex items-center gap-4">
               {LOGOS[name] && <div className="group"><Logo f={name} small /></div>}
               <div>
-                <h3 className="font-serif text-3xl tracking-tight leading-tight">{name}</h3>
+                <h3 className="font-display text-3xl tracking-tight leading-tight">{name}</h3>
                 <p className="text-sm text-ink/60 mt-1">{rows.length} Finance Scholars</p>
               </div>
             </div>
@@ -357,7 +357,7 @@ function FirmPanel({ name, rows, onClose, onOpen }: { name: string | null; rows:
 
 function Logo({ f, small = false }: { f: string; small?: boolean }) {
   const src = LOGOS[f]
-  if (!src) return <span className={`font-serif ${small ? 'text-base' : 'text-sm sm:text-xl'} leading-tight text-center`}>{f}</span>
+  if (!src) return <span className={`font-display ${small ? 'text-base' : 'text-sm sm:text-xl'} leading-tight text-center`}>{f}</span>
   const square = src.includes('/li-')
   return <img src={src} alt={f} loading="lazy" className={`${square ? (small ? 'h-10 w-10' : 'h-11 w-11 sm:h-16 sm:w-16') + ' rounded-md mix-blend-multiply' : (small ? 'max-h-8 max-w-[110px]' : 'max-h-7 sm:max-h-12 max-w-full sm:max-w-[160px]')} w-auto object-contain grayscale opacity-85 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300`} />
 }
@@ -385,7 +385,7 @@ function Placements({ data, onOpen }: { data: Data; onOpen: (p: Person) => void 
         <div ref={ref} className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           {RATES.map(([l, v]) => (
             <div key={l} className="bg-mist p-6 md:p-8">
-              <div className="font-serif text-5xl md:text-7xl tracking-tight">{v}%</div>
+              <div className="font-display text-5xl md:text-7xl tracking-tight">{v}%</div>
               <div className="mt-2 text-sm text-ink/60">{l}</div>
               <div className="mt-6 h-1 bg-gray-300/70"><div className="h-full bg-garnet transition-[width] duration-[1200ms] ease-out" style={{ width: on ? `${v}%` : 0 }} /></div>
             </div>
@@ -394,7 +394,7 @@ function Placements({ data, onOpen }: { data: Data; onOpen: (p: Person) => void 
         <p className="mt-4 text-[13px] text-ink/50">Career placement rates as reported by the Moore School.</p>
 
         <div className="mt-20 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <h3 className="font-serif text-4xl tracking-tight">Placements</h3>
+          <h3 className="font-display text-4xl tracking-tight">Placements</h3>
           <p className="text-ink/60 max-w-md">Every firm where scholars and alumni have worked, ranked by tier, then by number of scholars. Click a firm to see who worked there.</p>
         </div>
         <div className="mt-8 relative max-w-xl">
@@ -414,7 +414,7 @@ function Placements({ data, onOpen }: { data: Data; onOpen: (p: Person) => void 
         </div>
 
         <div className="mt-20 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <h3 className="font-serif text-4xl tracking-tight">Summer 2027 offers</h3>
+          <h3 className="font-display text-4xl tracking-tight">Summer 2027 offers</h3>
           <p className="text-ink/60 max-w-md">Current scholars with summer 2027 internships, from their LinkedIn profiles.</p>
         </div>
         <div className="mt-6 grid md:grid-cols-2 gap-x-10 border-t border-gray-200">
@@ -446,7 +446,7 @@ function Apply() {
       <div className="bg-ink text-white p-8 md:p-12 mb-12 grid md:grid-cols-[1fr_auto] gap-6 items-center">
         <div>
           <div className="text-white/60 text-sm">Next application round</div>
-          <div className="mt-2 font-serif text-3xl md:text-5xl tracking-tight">Fall 2027, for the Class of 2030</div>
+          <div className="mt-2 font-display text-3xl md:text-5xl tracking-tight">Fall 2027, for the Class of 2030</div>
           <p className="mt-4 text-white/70 max-w-2xl leading-relaxed">Current freshmen apply in the second half of the fall 2027 semester to start the program in January 2028.</p>
         </div>
         <a href="https://sc.edu/study/colleges_schools/moore/study/finance/finance_scholars.php" target="_blank" rel="noopener" className="group inline-flex items-center gap-2 px-6 py-3.5 bg-white text-ink text-sm font-medium rounded-lg hover:bg-white/90 transition-colors duration-200 whitespace-nowrap">Official page <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" /></a>
@@ -458,7 +458,7 @@ function Apply() {
         {steps.map(([t, d], i) => (
           <div key={t} className="bg-mist p-7 md:p-9">
             <div className="text-sm text-ink/40">0{i + 1}</div>
-            <h3 className="mt-6 font-serif text-2xl tracking-tight">{t}</h3>
+            <h3 className="mt-6 font-display text-2xl tracking-tight">{t}</h3>
             <p className="mt-3 text-ink/70 leading-relaxed text-[15px]">{d}</p>
           </div>
         ))}
@@ -509,7 +509,7 @@ function Profile({ p, onClose }: { p: Person | null; onClose: () => void }) {
           <div className="h-[260px] sm:h-[300px] overflow-hidden"><Photo p={p} className="!aspect-auto h-full !object-[center_22%]" /></div>
           <div className="p-7">
             <div className="text-[13px] font-medium text-garnet">{p.year ? `Class of ${p.year}` : "Alum"}</div>
-            <h3 className="mt-1 font-serif text-3xl tracking-tight">{p.name}</h3>
+            <h3 className="mt-1 font-display text-3xl tracking-tight">{p.name}</h3>
             {(p.bio || p.headline) && <p className="mt-3 text-ink/75 leading-relaxed text-[15px]">{p.bio || p.headline}</p>}
             {!!p.exp?.length && (
               <ul className="mt-5 border-t border-gray-100 divide-y divide-gray-100">
@@ -547,7 +547,7 @@ function Home({ data }: { data: Data }) {
       <Hero data={data} />
       <section className="px-6 sm:px-10 md:px-14 py-20 md:py-28 max-w-[1400px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div><h2 className="font-serif text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.05]">Featured scholars</h2><p className="mt-3 text-ink/60">Top placements from the Class of 2028.</p></div>
+          <div><h2 className="font-display text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.05]">Featured scholars</h2><p className="mt-3 text-ink/60">Top placements from the Class of 2028.</p></div>
           <a href="#scholars" className="group inline-flex items-center gap-2 text-sm font-medium">See all {data.scholars.length} scholars <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" /></a>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
@@ -565,7 +565,7 @@ function Home({ data }: { data: Data }) {
         <div className="px-6 sm:px-10 md:px-14 py-20 md:py-28 max-w-[1400px] mx-auto grid md:grid-cols-3 gap-3">
           {cards.map(([t, d, h]) => (
             <a key={t} href={h} className="group bg-white p-8 md:p-10 flex flex-col min-h-[240px] hover:shadow-sm transition-shadow">
-              <h3 className="font-serif text-3xl tracking-tight">{t}</h3>
+              <h3 className="font-display text-3xl tracking-tight">{t}</h3>
               <p className="mt-3 text-ink/70 leading-relaxed">{d}</p>
               <span className="mt-auto pt-8 inline-flex items-center gap-2 text-sm font-medium">Open <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-gray-700 group-hover:translate-x-0.5 transition-all duration-200" /></span>
             </a>
