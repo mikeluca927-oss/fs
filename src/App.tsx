@@ -159,7 +159,7 @@ function Hero({ data }: { data: Data }) {
                         : <img src={LOGOS[x.e.firm]} alt={x.e.firm} className="h-9 w-auto max-w-[220px] object-contain object-left" />}
                     </div>
                     <div className="absolute bottom-0 inset-x-0 pt-5 border-t border-gray-100 flex items-center gap-3.5">
-                      <img src={x.p.photo} alt="" loading="lazy" className="w-12 h-12 flex-none rounded-full object-cover object-top grayscale group-hover:grayscale-0 transition-[filter] duration-300" />
+                      <img src={x.p.photo} alt="" loading="lazy" className="w-12 h-12 flex-none rounded-full object-cover object-top" />
                       <div className="min-w-0 flex-1">
                         <div className="font-medium truncate">{x.p.name} <span className="text-ink/40 font-normal text-sm">· {x.alum ? 'Alum' : `Class of ${x.p.year}`}</span></div>
                         <div className="text-[13px] text-ink/60 truncate">{cleanTitle(x.e.title) || 'Summer Analyst'}</div>
