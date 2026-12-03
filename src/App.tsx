@@ -125,7 +125,7 @@ function Hero({ data }: { data: Data }) {
       <div className="relative px-6 sm:px-10 md:px-14 pt-28 md:pt-40 pb-12 md:pb-24 max-w-[1400px] mx-auto grid lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-20 items-center">
         <div>
           <div className="flex items-center gap-3 text-sm text-white/60"><span className="w-8 h-px bg-garnet" />Darla Moore School of Business</div>
-          <h1 className="mt-7 font-display text-[52px] sm:text-7xl xl:text-[82px] tracking-tighter leading-[1]">Carolina Finance Scholars</h1>
+          <h1 className="mt-7 font-display text-[52px] sm:text-7xl xl:text-[78px] tracking-tight leading-[1.02]">Carolina Finance Scholars</h1>
           <p className="mt-6 font-display text-2xl md:text-3xl text-white/65 tracking-tight">Built for high-trajectory finance careers.</p>
           <div className="mt-12 flex flex-wrap gap-3">
             <a href="#scholars" className="group inline-flex items-center gap-2 px-6 py-3.5 bg-white text-ink text-sm font-medium rounded-lg hover:bg-white/90 transition-colors">Meet the scholars <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" /></a>

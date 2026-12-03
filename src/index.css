@@ -1,4 +1,5 @@
 @import '@fontsource-variable/inter';
+@import '@fontsource-variable/source-serif-4';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -40,4 +41,4 @@ dialog::backdrop { background: rgba(10, 8, 8, .6); backdrop-filter: blur(4px); }
 @keyframes intro-line { from { width: 0; opacity: 0; } to { width: 140px; opacity: 1; } }
 .intro-line { animation: intro-line 1s .35s cubic-bezier(.2,.7,.2,1) both; }
 
-.font-display { font-weight: 500; letter-spacing: -0.03em; }
+.font-display { font-family: 'Source Serif 4 Variable', Georgia, serif; font-weight: 500; font-optical-sizing: auto; }

@@ -5,7 +5,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"Inter Variable"', 'Inter', 'system-ui', 'sans-serif'],
-        display: ['"Inter Variable"', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['"Source Serif 4 Variable"', 'Georgia', 'serif'],
       },
       colors: {
         ink: '#191919',
