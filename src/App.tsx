@@ -100,8 +100,8 @@ function StripLogo({ f }: { f: string }) {
   const src = LOGOS[f]
   if (!src) return null
   return src.includes('/li-')
-    ? <img src={src} alt={f} title={f} className="h-11 w-11 object-contain grayscale mix-blend-multiply opacity-70 hover:opacity-100 transition-opacity" />
-    : <img src={src} alt={f} title={f} className="h-7 w-auto max-w-[130px] object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" />
+    ? <img src={src} alt={f} title={f} className="h-11 w-11 object-contain mix-blend-multiply" />
+    : <img src={src} alt={f} title={f} className="h-7 w-auto max-w-[130px] object-contain" />
 }
 
 function Hero({ data }: { data: Data }) {
